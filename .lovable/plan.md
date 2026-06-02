@@ -1,43 +1,39 @@
-## Objectif
-Transformer la page Location en mode "contact direct" : supprimer tous les liens et références à Yescapa et Wikicampers, ajouter une invitation claire à contacter Signature Van par mail ou téléphone pour réserver, et mentionner la réduction de 10% pour les partenaires CE.
-
 ## Fichier concerné
-- `src/pages/Location.tsx`
+`src/pages/Location.tsx`
 
-## Modifications détaillées
+## Modifications
 
-### 1. Données — retirer les URLs plateformes
-Dans le tableau `fleet`, supprimer les propriétés `yescapaUrl` et `wikicampersUrl` des deux objets van.
+### 1. Remplacer "caler" (trop familier)
+- L. 91 : `…on prend le temps d'échanger avec vous par mail ou téléphone pour **définir** les dates, le van et vos envies d'itinéraire.`
+- L. 273 : `On répond rapidement pour **organiser vos dates et préciser les conditions**.`
+- L. 421 : `On répond rapidement pour **convenir de vos dates**, choisir le van et préciser les conditions.`
 
-### 2. Hero / intro
-Modifier le paragraphe d'intro (ligne ~206) pour retirer "réservation centralisée via Yescapa ou Wikicampers" et remplacer par une invitation au contact direct.
+### 2. Grille tarifaire (l. 72-74)
+- Basse saison : **69 €** (au lieu de 65 €)
+- Moyenne saison : **89 €** (au lieu de 85 €)
+- Haute saison : **109 €** (au lieu de 105 €)
 
-### 3. Cartes vans — remplacer les boutons plateformes par un bloc contact
-Pour chaque van (dans la boucle `fleet.map`), supprimer les deux boutons "Réserver sur Yescapa" et "Réserver sur Wikicampers".
+### 3. Caution : 2 000 € → 1 500 €
+- L. 39 : description Cocon Nomade
+- L. 60 : description Échappée Belle
+- L. 211 : encart Caution
+- L. 338 : récap tarifs
 
-À la place, ajouter sous les spécifications techniques un bloc simple et visible :
-```
-Pour réserver ce van, contactez-nous directement :
-📧 signature.van@gmail.com
-📞 +33 7 60 42 18 04
-```
+### 4. Partenaire assurance AssurLib
+Ajouter une section claire indiquant le partenariat AssurLib avec les garanties incluses (selon assurlib.com/tarification) :
 
-### 4. Section Tarifs — mettre à jour le wording
-- Modifier le titre secondaire "à confirmer sur les plateformes".
-- Mettre à jour la mention en bas de section qui renvoie vers Yescapa/Wikicampers.
+> **Assurance partenaire — AssurLib**
+> Chaque location est couverte par une assurance temporaire tous risques AssurLib, incluant :
+> - Protection des personnes (conducteur et passagers)
+> - Protection du véhicule : vol, incendie, bris de glace, vandalisme, dommages
+> - Assistance panne 0 km (dépannage dès le départ)
+> - Véhicule de remplacement en cas d'immobilisation
+> - Protection des objets transportés jusqu'à 5 000 €
+> - Valeur maximale indemnisable : 100 000 €
+> - Franchise à partir de 1 500 € (réduisible selon formule)
 
-### 5. Section Inclus & avantages — retirer les refs plateformes
-Modifier les textes du tableau `included` et `advantages` qui mentionnent "plateforme de réservation", "Yescapa ou Wikicampers", etc.
+Emplacement proposé : nouveau bloc dans la section "Inclus & avantages" (ou juste après), avec icône `Shield` et lien externe vers `https://assurlib.com`.
 
-### 6. Ajouter la mention réduction CE 10%
-Intégrer une ligne dans le tableau `included` ou dans un encart visible :
-> "Partenaires CE : bénéficiez de 10% de réduction sur votre location."
-
-### 7. Section "Plateformes partenaires" (bas de page)
-Cette section entière (titre + texte + 2 cartes avec boutons Yescapa/Wikicampers) doit être supprimée ou transformée en section "Contact / Réserver" qui récapitule mail + téléphone pour les deux vans.
-
-### 8. FAQ — mettre à jour la question plateforme
-Modifier ou supprimer la question "Faut-il passer obligatoirement par une plateforme ?" et sa réponse qui indiquait "Oui, les réservations se font via Yescapa ou Wikicampers".
-
-### 9. Nettoyage
-Supprimer l'import `ArrowRight` si plus utilisé après les suppressions. Vérifier les imports restants.
+### 5. Vérifications
+- Cohérence des autres mentions de caution / tarifs dans la page
+- Pas d'autre occurrence de "caler" ailleurs
