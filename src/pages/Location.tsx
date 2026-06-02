@@ -36,7 +36,7 @@ const fleet = [
       "2 adultes + 1 enfant max. 10 ans",
       "Lit principal 140 × 200 + couchage cabine enfant",
       "Cuisine équipée, glacière compression, vaisselle complète, réserve eau propre 54 L, robinet douchette extensible, réchaud amovible double feux",
-      "Hauteur 2,06 m · caution 2 000 € · permis B",
+      "Hauteur 2,06 m · caution 1 500 € · permis B",
     ],
     meta: [
       { label: "Transmission", value: "Manuelle" },
@@ -57,7 +57,7 @@ const fleet = [
       "3 places route · 2 adultes + 1 enfant",
       "Lit arrière 140 × 200 + lit cabine 60 × 140",
       "Réserve d'eau par jerricans : 36 L eau propre + 12 L eaux usées · 1 feu gaz amovible · vaisselle complète",
-      "Hauteur env. 2,10 m · caution 2 000 € · permis B",
+      "Hauteur env. 2,10 m · caution 1 500 € · permis B",
     ],
     meta: [
       { label: "Transmission", value: "Manuelle" },
@@ -69,9 +69,9 @@ const fleet = [
 ] as const;
 
 const seasons = [
-  { name: "Basse saison", price: "65 €", period: "de novembre à mars", minNights: "2 nuits min." },
-  { name: "Moyenne saison", price: "85 €", period: "avril, mai, juin, septembre, octobre", minNights: "2 nuits min." },
-  { name: "Haute saison", price: "105 €", period: "juillet - août", minNights: "5 nuits min." },
+  { name: "Basse saison", price: "69 €", period: "de novembre à mars", minNights: "2 nuits min." },
+  { name: "Moyenne saison", price: "89 €", period: "avril, mai, juin, septembre, octobre", minNights: "2 nuits min." },
+  { name: "Haute saison", price: "109 €", period: "juillet - août", minNights: "5 nuits min." },
 ] as const;
 
 const included = [
@@ -88,7 +88,7 @@ const included = [
 const advantages = [
   {
     title: "Échange direct",
-    text: "Pas d'intermédiaire : on prend le temps d'échanger avec vous par mail ou téléphone pour caler les dates, le van et vos envies d'itinéraire.",
+    text: "Pas d'intermédiaire : on prend le temps d'échanger avec vous par mail ou téléphone pour définir les dates, le van et vos envies d'itinéraire.",
   },
   {
     title: "Partenaires CE",
@@ -121,7 +121,7 @@ const personas = [
 const faq = [
   {
     q: "Quelle assurance est incluse ?",
-    a: "Une assurance tous risques est incluse pour chaque location. Les détails de la couverture et de la franchise vous sont précisés lors de votre demande.",
+    a: "Chaque location est couverte par une assurance temporaire tous risques souscrite auprès de notre partenaire AssurLib. Elle inclut la protection des personnes (conducteur et passagers), la protection du véhicule (vol, incendie, bris de glace, vandalisme, dommages), une assistance panne 0 km, un véhicule de remplacement en cas d'immobilisation et la protection des objets transportés jusqu'à 5 000 €. La valeur maximale indemnisable est de 100 000 € et la franchise démarre à 1 500 € (formule réductible possible). Le détail vous est confirmé par mail avant validation.",
   },
   {
     q: "Les animaux sont-ils acceptés ?",
@@ -159,8 +159,8 @@ const productJsonLd = fleet.map((van) => ({
     priceSpecification: {
       "@type": "UnitPriceSpecification",
       priceCurrency: "EUR",
-      minPrice: 65,
-      maxPrice: 105,
+        minPrice: 69,
+        maxPrice: 109,
       unitText: "DAY",
     },
     priceValidUntil: "2026-12-31",
@@ -208,7 +208,7 @@ const Location = () => {
               {[
                 { icon: CalendarDays, label: "Réservation", value: "week-end, semaine, road trip" },
                 { icon: Fuel, label: "Kilométrage", value: "100 km / jour inclus" },
-                { icon: Shield, label: "Caution", value: "2 000 €" },
+                 { icon: Shield, label: "Caution", value: "1 500 €" },
                 { icon: Sparkles, label: "Nettoyage", value: "39 € · offert si rendu propre" },
               ].map(({ icon: Icon, label, value }) => (
                 <div key={label} className="bg-background p-5 flex items-center gap-4">
@@ -269,8 +269,8 @@ const Location = () => {
 
                   <div className="mt-8 border border-border bg-muted/30 p-6">
                     <p className="text-xs uppercase tracking-[0.25em] text-sage">— Pour réserver ce van</p>
-                    <p className="mt-3 text-sm text-muted-foreground">
-                      Contactez-nous directement par mail ou téléphone. On répond rapidement pour caler dates et conditions.
+                     <p className="mt-3 text-sm text-muted-foreground">
+                      Contactez-nous directement par mail ou téléphone. On répond rapidement pour organiser vos dates et préciser les conditions.
                     </p>
                     <p className="mt-2 text-xs text-muted-foreground">
                       Partenaires CE : 10 % de réduction sur votre location.
@@ -335,7 +335,7 @@ const Location = () => {
               <ul className="mt-5 space-y-3 text-sm text-foreground/85">
                 <li>Nettoyage : 39 €</li>
                 <li>Offert si le van revient propre</li>
-                <li>Caution : 2 000 €</li>
+                <li>Caution : 1 500 €</li>
               </ul>
             </div>
             <div className="bg-background p-6 md:p-8">
@@ -418,7 +418,7 @@ const Location = () => {
             Une envie de partir ? <em className="italic">Écrivez-nous</em>.
           </h2>
           <p className="mt-6 text-cream/75 text-lg leading-relaxed">
-            La réservation se fait directement avec nous, sans intermédiaire. On répond rapidement pour caler vos dates, choisir le van et préciser les conditions.
+            La réservation se fait directement avec nous, sans intermédiaire. On répond rapidement pour convenir de vos dates, choisir le van et préciser les conditions.
             <br />
             <span className="text-cream/90">Partenaires CE : 10 % de réduction sur votre location.</span>
           </p>
