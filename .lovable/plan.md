@@ -1,44 +1,43 @@
 ## Objectif
+Transformer la page Location en mode "contact direct" : supprimer tous les liens et références à Yescapa et Wikicampers, ajouter une invitation claire à contacter Signature Van par mail ou téléphone pour réserver, et mentionner la réduction de 10% pour les partenaires CE.
 
-Supprimer le formulaire de contact (qui ne fonctionne pas réellement) sur la page `/contact` et mettre en avant les coordonnées directes : **signature.van@gmail.com** et le téléphone.
+## Fichier concerné
+- `src/pages/Location.tsx`
 
-## Modifications — `src/pages/Contact.tsx`
+## Modifications détaillées
 
-1. **Supprimer le formulaire complet** (champs Nom, Téléphone, Email, Type de projet, Message, bouton Envoyer) et toute la logique associée (`useState`, `handleSubmit`, `toast`, `setTimeout`).
+### 1. Données — retirer les URLs plateformes
+Dans le tableau `fleet`, supprimer les propriétés `yescapaUrl` et `wikicampersUrl` des deux objets van.
 
-2. **Restructurer la page en une seule colonne centrée** (au lieu de la grille 5/7) avec une mise en avant visuelle forte :
-   - Bloc principal avec **l'adresse email cliquable en grand format** (typographie sérif, taille généreuse) — `signature.van@gmail.com` en `mailto:` 
-   - Bouton CTA principal "Écrire un email" pointant vers `mailto:signature.van@gmail.com`
-   - Bloc téléphone secondaire avec lien `tel:` cliquable et horaires (lun–ven, 9h–18h)
-   - Bloc atelier (adresse Chapeiry / Haute-Savoie)
-   - Bloc Instagram `@signature.van`
+### 2. Hero / intro
+Modifier le paragraphe d'intro (ligne ~206) pour retirer "réservation centralisée via Yescapa ou Wikicampers" et remplacer par une invitation au contact direct.
 
-3. **Conserver** :
-   - Le `Seo` (titres / description)
-   - Le `PageHeader` (eyebrow, titre, intro) — on ajustera l'intro pour inviter à écrire/appeler directement plutôt que remplir un formulaire
-   - L'encart "Premier échange toujours sans engagement"
+### 3. Cartes vans — remplacer les boutons plateformes par un bloc contact
+Pour chaque van (dans la boucle `fleet.map`), supprimer les deux boutons "Réserver sur Yescapa" et "Réserver sur Wikicampers".
 
-4. **Nettoyer les imports** inutilisés : `useState`, `toast`.
-
-## Rendu attendu
-
-```text
-┌─────────────────────────────────────────┐
-│  PageHeader (Contact / titre / intro)   │
-├─────────────────────────────────────────┤
-│                                         │
-│         EMAIL                           │
-│   signature.van@gmail.com  (grand)      │
-│   [ Écrire un email ]                   │
-│                                         │
-│   ─────────────                         │
-│   Téléphone   +33 7 60 42 18 04         │
-│   Atelier     74540 Chapeiry            │
-│   Instagram   @signature.van            │
-│                                         │
-│   « Premier échange sans engagement »   │
-│                                         │
-└─────────────────────────────────────────┘
+À la place, ajouter sous les spécifications techniques un bloc simple et visible :
+```
+Pour réserver ce van, contactez-nous directement :
+📧 signature.van@gmail.com
+📞 +33 7 60 42 18 04
 ```
 
-Aucune autre page n'est impactée — les liens vers `/contact` dans la navbar et le footer restent valides.
+### 4. Section Tarifs — mettre à jour le wording
+- Modifier le titre secondaire "à confirmer sur les plateformes".
+- Mettre à jour la mention en bas de section qui renvoie vers Yescapa/Wikicampers.
+
+### 5. Section Inclus & avantages — retirer les refs plateformes
+Modifier les textes du tableau `included` et `advantages` qui mentionnent "plateforme de réservation", "Yescapa ou Wikicampers", etc.
+
+### 6. Ajouter la mention réduction CE 10%
+Intégrer une ligne dans le tableau `included` ou dans un encart visible :
+> "Partenaires CE : bénéficiez de 10% de réduction sur votre location."
+
+### 7. Section "Plateformes partenaires" (bas de page)
+Cette section entière (titre + texte + 2 cartes avec boutons Yescapa/Wikicampers) doit être supprimée ou transformée en section "Contact / Réserver" qui récapitule mail + téléphone pour les deux vans.
+
+### 8. FAQ — mettre à jour la question plateforme
+Modifier ou supprimer la question "Faut-il passer obligatoirement par une plateforme ?" et sa réponse qui indiquait "Oui, les réservations se font via Yescapa ou Wikicampers".
+
+### 9. Nettoyage
+Supprimer l'import `ArrowRight` si plus utilisé après les suppressions. Vérifier les imports restants.
