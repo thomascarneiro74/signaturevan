@@ -1,10 +1,11 @@
 import {
-  ArrowRight,
   CalendarDays,
   Check,
   Compass,
   Fuel,
+  Mail,
   Mountain,
+  Phone,
   Shield,
   Sparkles,
   Users,
@@ -28,9 +29,6 @@ const fleet = [
     vehicle: "Fiat Talento aménagé",
     tag: "Escapades en duo ou en famille",
     image: coconNomadeInterieur,
-    yescapaUrl: "https://www.yescapa.fr/campers/113054",
-    wikicampersUrl:
-      "https://www.wikicampers.fr/location/van/chapeiry/fiat-fiat-talento-1-6-ecojet-125-ch-eu6-3-0t/380559",
     alt: "Intérieur du van Cocon Nomade au coucher du soleil — coin repas et cuisine",
     summary:
       "Un van compact, chaleureux et facile à prendre en main pour les week-ends impro, les lacs alpins et les premières virées vanlife.",
@@ -52,9 +50,6 @@ const fleet = [
     vehicle: "Fiat Talento L2H1 — 2019",
     tag: "",
     image: echappeeBelleInterieur,
-    yescapaUrl: "https://www.yescapa.fr/campers/113298",
-    wikicampersUrl:
-      "https://www.wikicampers.fr/location/van/chapeiry/fiat-fiat-talento-1-6-multijet-120-ch-eu6-lh1-1200-3-0t/380688",
     alt: "Intérieur de L'Échappée Belle — meuble cuisine et porte latérale ouverte sur prairie et montagnes",
     summary:
       "Le van signature pour partir léger avec un vrai confort à bord : salon accueillant, lit principal généreux et couchage cabine enfant.",
@@ -80,9 +75,9 @@ const seasons = [
 ] as const;
 
 const included = [
-  "Assurance et assistance gérées par la plateforme de réservation choisie",
-  "Paiement sécurisé et conditions centralisées avant validation",
-  "Calendrier de disponibilités consultable en ligne",
+  "Réservation directe par mail ou téléphone, échange personnalisé avant chaque départ",
+  "Partenaires CE : 10 % de réduction sur la location",
+  "Disponibilités confirmées rapidement après votre demande",
   "Vaisselle, batterie de cuisine, cafetière et consommables de base",
   "Couette et oreillers fournis pour chaque couchage",
   "Prise en main complète avant départ depuis Chapeiry / Annecy",
@@ -92,16 +87,16 @@ const included = [
 
 const advantages = [
   {
-    title: "Assurance simplifiée",
-    text: "La couverture, l'assistance et la franchise sont cadrées directement par Yescapa ou Wikicampers au moment de réserver.",
+    title: "Échange direct",
+    text: "Pas d'intermédiaire : on prend le temps d'échanger avec vous par mail ou téléphone pour caler les dates, le van et vos envies d'itinéraire.",
   },
   {
-    title: "Réservation sécurisée",
-    text: "Les paiements, cautions, disponibilités et conditions d'annulation sont centralisés sur des plateformes reconnues.",
+    title: "Partenaires CE",
+    text: "Vous passez par un CE partenaire ? Bénéficiez de 10 % de réduction sur votre location, à préciser au moment de la demande.",
   },
   {
     title: "Vans suivis par l'artisan",
-    text: "Même via plateforme, vous partez avec des véhicules que l'on connaît dans le détail : aménagement, entretien et prise en main.",
+    text: "Vous partez avec des véhicules que l'on connaît dans le détail : aménagement, entretien et prise en main personnalisée au départ.",
   },
 ];
 
@@ -126,7 +121,7 @@ const personas = [
 const faq = [
   {
     q: "Quelle assurance est incluse ?",
-    a: "L'assurance et l'assistance sont gérées par la plateforme choisie, Yescapa ou Wikicampers. Le niveau de franchise dépend de l'option sélectionnée au moment de la réservation.",
+    a: "Une assurance tous risques est incluse pour chaque location. Les détails de la couverture et de la franchise vous sont précisés lors de votre demande.",
   },
   {
     q: "Les animaux sont-ils acceptés ?",
@@ -138,11 +133,15 @@ const faq = [
   },
   {
     q: "Quelles sont les conditions d'annulation ?",
-    a: "Les conditions d'annulation suivent la politique de réservation appliquée par Yescapa ou Wikicampers. Elles sont rappelées avant validation de la réservation.",
+    a: "Les conditions d'annulation vous sont communiquées par mail au moment de votre demande de réservation, avant tout engagement.",
   },
   {
-    q: "Faut-il passer obligatoirement par une plateforme ?",
-    a: "Oui, les réservations se font désormais via Yescapa ou Wikicampers pour simplifier l'assurance, le paiement sécurisé et les conditions de location.",
+    q: "Comment réserver un van ?",
+    a: "La réservation se fait directement avec nous, par mail à signature.van@gmail.com ou par téléphone au +33 7 60 42 18 04. Nous validons ensemble les dates, le van et les conditions.",
+  },
+  {
+    q: "Avez-vous des avantages pour les CE ?",
+    a: "Oui, les partenaires CE bénéficient de 10 % de réduction sur leur location. Pensez à le préciser lors de votre demande.",
   },
 ];
 
@@ -173,7 +172,7 @@ const Location = () => {
     <>
       <Seo
         title="Location de van à Annecy — tarifs et flotte | Signature Van"
-        description="Découvrez nos vans aménagés au départ d'Annecy : flotte, tarifs indicatifs, kilomètres inclus et réservation via Yescapa ou Wikicampers."
+        description="Découvrez nos vans aménagés au départ d'Annecy : flotte, tarifs indicatifs, kilomètres inclus et réservation directe par mail ou téléphone."
         path="/location-van-annecy"
         jsonLd={productJsonLd}
       />
@@ -203,7 +202,7 @@ const Location = () => {
             </h2>
             <p className="mt-6 text-muted-foreground leading-relaxed text-lg">
               Pas de catalogue interminable : deux vans que l'on connaît parfaitement, avec une lecture simple des tarifs,
-              des kilomètres inclus et une réservation centralisée via Yescapa ou Wikicampers.
+              des kilomètres inclus et une réservation directe par mail ou téléphone.
             </p>
             <div className="mt-8 grid gap-px bg-border">
               {[
@@ -268,19 +267,28 @@ const Location = () => {
                     ))}
                   </dl>
 
-                  <div className="mt-8 flex flex-col sm:flex-row gap-3">
-                    <Button asChild size="lg" className="flex-1">
-                      <a href={van.yescapaUrl} target="_blank" rel="noopener noreferrer">
-                        Réserver sur Yescapa
-                        <ArrowRight className="ml-2 h-4 w-4" />
-                      </a>
-                    </Button>
-                    <Button asChild size="lg" variant="outline" className="flex-1">
-                      <a href={van.wikicampersUrl} target="_blank" rel="noopener noreferrer">
-                        Réserver sur Wikicampers
-                        <ArrowRight className="ml-2 h-4 w-4" />
-                      </a>
-                    </Button>
+                  <div className="mt-8 border border-border bg-muted/30 p-6">
+                    <p className="text-xs uppercase tracking-[0.25em] text-sage">— Pour réserver ce van</p>
+                    <p className="mt-3 text-sm text-muted-foreground">
+                      Contactez-nous directement par mail ou téléphone. On répond rapidement pour caler dates et conditions.
+                    </p>
+                    <p className="mt-2 text-xs text-muted-foreground">
+                      Partenaires CE : 10 % de réduction sur votre location.
+                    </p>
+                    <div className="mt-5 flex flex-col sm:flex-row gap-3">
+                      <Button asChild size="lg" className="flex-1">
+                        <a href="mailto:signature.van@gmail.com">
+                          <Mail className="mr-2 h-4 w-4" />
+                          signature.van@gmail.com
+                        </a>
+                      </Button>
+                      <Button asChild size="lg" variant="outline" className="flex-1">
+                        <a href="tel:+33760421804">
+                          <Phone className="mr-2 h-4 w-4" />
+                          07 60 42 18 04
+                        </a>
+                      </Button>
+                    </div>
                   </div>
 
                 </div>
@@ -295,7 +303,7 @@ const Location = () => {
           <div className="max-w-3xl mb-14">
             <p className="text-xs uppercase tracking-[0.3em] text-secondary mb-4">— Tarifs</p>
             <h2 className="font-serif text-4xl md:text-5xl leading-[1.05] text-balance">
-              Des repères simples, à confirmer <em className="italic">sur les plateformes</em>.
+              Des repères simples, à confirmer <em className="italic">à la demande</em>.
             </h2>
           </div>
 
@@ -331,17 +339,17 @@ const Location = () => {
               </ul>
             </div>
             <div className="bg-background p-6 md:p-8">
-              <h3 className="font-serif text-2xl">Plateformes</h3>
+              <h3 className="font-serif text-2xl">Réservation</h3>
               <ul className="mt-5 space-y-3 text-sm text-foreground/85">
-                <li>Tarifs finaux affichés avant paiement</li>
-                <li>Assurance et assistance selon l'option choisie</li>
-                <li>Conditions et disponibilités mises à jour en ligne</li>
+                <li>Échange direct par mail ou téléphone</li>
+                <li>Devis personnalisé avant tout engagement</li>
+                <li>10 % de réduction pour les partenaires CE</li>
               </ul>
             </div>
           </div>
 
           <p className="mt-6 text-sm text-muted-foreground">
-            Les prix restent indicatifs : le montant final, l'assurance et les éventuelles options sont confirmés sur Yescapa ou Wikicampers avant validation.
+            Les prix restent indicatifs : le montant final, l'assurance et les éventuelles options vous sont confirmés par mail avant validation.
           </p>
         </div>
       </section>
@@ -404,38 +412,29 @@ const Location = () => {
       </section>
 
       <section className="py-20 md:py-28 bg-forest text-cream">
-        <div className="container mx-auto grid lg:grid-cols-12 gap-10 md:gap-16 items-start">
-          <div className="lg:col-span-4">
-            <p className="text-xs uppercase tracking-[0.3em] text-sage-light mb-4">— Plateformes partenaires</p>
-            <h2 className="font-serif text-4xl md:text-5xl leading-[1.05] text-balance">
-              Réservez en ligne, sur la plateforme <em className="italic">de votre choix</em>.
-            </h2>
-            <p className="mt-6 text-cream/75 text-lg leading-relaxed">
-              Choisissez votre van, puis ouvrez l'annonce sur Yescapa ou Wikicampers pour consulter les disponibilités, tarifs actualisés, assurance et conditions.
-            </p>
-          </div>
-          <div className="lg:col-span-8 grid md:grid-cols-2 gap-px bg-cream/20">
-            {fleet.map((van) => (
-              <article key={van.name} className="bg-forest p-6 md:p-8">
-                <p className="text-xs uppercase tracking-[0.2em] text-sage-light">{van.vehicle}</p>
-                <h3 className="mt-3 font-serif text-3xl leading-tight">{van.name}</h3>
-                <p className="mt-5 text-sm leading-relaxed text-cream/70">
-                  Une seule zone pour comparer les deux plateformes et finaliser la réservation dans un cadre sécurisé.
-                </p>
-                <div className="mt-7 grid gap-3 sm:grid-cols-2">
-                  <Button asChild size="lg" className="bg-cream text-forest hover:bg-muted">
-                    <a href={van.yescapaUrl} target="_blank" rel="noreferrer">
-                      Voir sur Yescapa <ArrowRight />
-                    </a>
-                  </Button>
-                  <Button asChild size="lg" variant="outline" className="border-cream/40 bg-transparent text-cream hover:bg-cream/10 hover:text-cream">
-                    <a href={van.wikicampersUrl} target="_blank" rel="noreferrer">
-                      Voir sur Wikicampers <ArrowRight />
-                    </a>
-                  </Button>
-                </div>
-              </article>
-            ))}
+        <div className="container mx-auto max-w-4xl text-center">
+          <p className="text-xs uppercase tracking-[0.3em] text-sage-light mb-4">— Réserver un van</p>
+          <h2 className="font-serif text-4xl md:text-5xl leading-[1.05] text-balance">
+            Une envie de partir ? <em className="italic">Écrivez-nous</em>.
+          </h2>
+          <p className="mt-6 text-cream/75 text-lg leading-relaxed">
+            La réservation se fait directement avec nous, sans intermédiaire. On répond rapidement pour caler vos dates, choisir le van et préciser les conditions.
+            <br />
+            <span className="text-cream/90">Partenaires CE : 10 % de réduction sur votre location.</span>
+          </p>
+          <div className="mt-10 flex flex-col sm:flex-row gap-4 justify-center">
+            <Button asChild size="lg" className="bg-cream text-forest hover:bg-muted">
+              <a href="mailto:signature.van@gmail.com">
+                <Mail className="mr-2 h-4 w-4" />
+                signature.van@gmail.com
+              </a>
+            </Button>
+            <Button asChild size="lg" variant="outline" className="border-cream/40 bg-transparent text-cream hover:bg-cream/10 hover:text-cream">
+              <a href="tel:+33760421804">
+                <Phone className="mr-2 h-4 w-4" />
+                07 60 42 18 04
+              </a>
+            </Button>
           </div>
         </div>
       </section>
