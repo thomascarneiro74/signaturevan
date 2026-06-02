@@ -376,6 +376,36 @@ const Location = () => {
               ))}
             </div>
 
+            <div className="border border-border bg-background p-6 md:p-8">
+              <div className="flex items-start gap-4">
+                <div className="h-11 w-11 shrink-0 bg-sage/15 text-sage flex items-center justify-center">
+                  <Shield size={20} strokeWidth={1.6} />
+                </div>
+                <div>
+                  <p className="text-xs uppercase tracking-[0.25em] text-sage">— Assurance partenaire</p>
+                  <h3 className="mt-2 font-serif text-2xl md:text-3xl leading-tight">AssurLib — assurance tous risques incluse</h3>
+                  <p className="mt-3 text-sm text-muted-foreground leading-relaxed">
+                    Chaque location est couverte par une assurance temporaire tous risques souscrite auprès de notre partenaire{" "}
+                    <a href="https://assurlib.com" target="_blank" rel="noopener noreferrer" className="underline underline-offset-4 hover:text-foreground">
+                      AssurLib
+                    </a>
+                    , spécialiste de la location de vans et camping-cars entre particuliers.
+                  </p>
+                  <ul className="mt-5 grid sm:grid-cols-2 gap-x-6 gap-y-2 text-sm text-foreground/85">
+                    <li className="flex gap-2"><Check className="mt-0.5 h-4 w-4 shrink-0 text-sage" /><span>Protection du conducteur et des passagers</span></li>
+                    <li className="flex gap-2"><Check className="mt-0.5 h-4 w-4 shrink-0 text-sage" /><span>Vol, incendie, bris de glace, vandalisme, dommages</span></li>
+                    <li className="flex gap-2"><Check className="mt-0.5 h-4 w-4 shrink-0 text-sage" /><span>Assistance panne 0 km dès le départ</span></li>
+                    <li className="flex gap-2"><Check className="mt-0.5 h-4 w-4 shrink-0 text-sage" /><span>Véhicule de remplacement en cas d'immobilisation</span></li>
+                    <li className="flex gap-2"><Check className="mt-0.5 h-4 w-4 shrink-0 text-sage" /><span>Objets transportés couverts jusqu'à 5 000 €</span></li>
+                    <li className="flex gap-2"><Check className="mt-0.5 h-4 w-4 shrink-0 text-sage" /><span>Valeur maximale indemnisable : 100 000 €</span></li>
+                  </ul>
+                  <p className="mt-4 text-xs text-muted-foreground">
+                    Franchise à partir de 1 500 € (formule réductible possible). Le détail de la couverture vous est confirmé par mail avant validation.
+                  </p>
+                </div>
+              </div>
+            </div>
+
             <div className="grid md:grid-cols-3 gap-px bg-border">
               {advantages.map((item) => (
                 <article key={item.title} className="bg-background p-6 md:p-7">
