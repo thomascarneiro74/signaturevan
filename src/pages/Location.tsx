@@ -69,9 +69,9 @@ const fleet = [
 ] as const;
 
 const seasons = [
-  { name: "Basse saison", price: "69 €", period: "de novembre à mars", minNights: "2 nuits min." },
-  { name: "Moyenne saison", price: "89 €", period: "avril, mai, juin, septembre, octobre", minNights: "2 nuits min." },
-  { name: "Haute saison", price: "109 €", period: "juillet - août", minNights: "5 nuits min." },
+  { name: "Basse saison", price: "73 €", period: "de novembre à mars", minNights: "2 nuits min." },
+  { name: "Moyenne saison", price: "83 €", period: "avril, mai, juin, septembre, octobre", minNights: "2 nuits min." },
+  { name: "Haute saison", price: "113 €", period: "juillet - août", minNights: "5 nuits min." },
 ] as const;
 
 const included = [
@@ -159,8 +159,8 @@ const productJsonLd = fleet.map((van) => ({
     priceSpecification: {
       "@type": "UnitPriceSpecification",
       priceCurrency: "EUR",
-        minPrice: 69,
-        maxPrice: 109,
+        minPrice: 73,
+        maxPrice: 113,
       unitText: "DAY",
     },
     priceValidUntil: "2026-12-31",
@@ -172,7 +172,7 @@ const Location = () => {
     <>
       <Seo
         title="Location de van à Annecy — tarifs et flotte | Signature Van"
-        description="Découvrez nos vans aménagés au départ d'Annecy : flotte, tarifs indicatifs, kilomètres inclus et réservation directe par mail ou téléphone."
+        description="Découvrez nos vans aménagés au départ d'Annecy : flotte, tarifs, kilomètres inclus et réservation directe par mail ou téléphone."
         path="/location-van-annecy"
         jsonLd={productJsonLd}
       />
@@ -314,9 +314,9 @@ const Location = () => {
                   {season.minNights}
                 </span>
                 <p className="text-xs uppercase tracking-[0.25em] text-muted-foreground">{season.name}</p>
-                <p className="mt-4 font-serif text-5xl leading-none">dès {season.price}</p>
+                <p className="mt-4 font-serif text-5xl leading-none">{season.price}</p>
                 <p className="mt-3 text-sm text-muted-foreground">{season.period}</p>
-                <p className="mt-8 text-xs uppercase tracking-[0.2em] text-sage">par nuit · indicatif</p>
+                <p className="mt-8 text-xs uppercase tracking-[0.2em] text-sage">par nuit</p>
               </article>
             ))}
           </div>
@@ -349,7 +349,7 @@ const Location = () => {
           </div>
 
           <p className="mt-6 text-sm text-muted-foreground">
-            Les prix restent indicatifs : le montant final, l'assurance et les éventuelles options vous sont confirmés par mail avant validation.
+            Les prix sont confirmés : le montant final, l'assurance et les éventuelles options vous sont confirmés par mail avant validation.
           </p>
         </div>
       </section>
