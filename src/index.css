@@ -147,7 +147,7 @@
     text-shadow: 0 1px 6px hsl(145 30% 12% / 0.45);
   }
   .bg-gradient-radial-bl {
-    background: radial-gradient(ellipse 80% 60% at 10% 90%, hsl(145 30% 12% / 0.75) 0%, hsl(145 30% 12% / 0.35) 50%, transparent 80%);
+    background: radial-gradient(ellipse 60% 45% at 20% 90%, hsl(145 30% 12% / 0.55) 0%, hsl(145 30% 12% / 0.2) 50%, transparent 75%);
   }
 
   /* Reveal on scroll — initial state */
