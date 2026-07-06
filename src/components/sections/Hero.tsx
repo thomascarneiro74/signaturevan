@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import heroImage from "@/assets/hero-van-2.jpg.asset.json";
+import heroImage from "@/assets/hero-van-2.jpg";
 
 export const Hero = () => {
   return (
