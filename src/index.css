@@ -140,6 +140,12 @@
   .text-pretty {
     text-wrap: pretty;
   }
+  .text-shadow {
+    text-shadow: 0 2px 16px hsl(145 30% 12% / 0.55);
+  }
+  .text-shadow-sm {
+    text-shadow: 0 1px 6px hsl(145 30% 12% / 0.45);
+  }
 
   /* Reveal on scroll — initial state */
   .reveal {
