@@ -13,8 +13,7 @@ export const Hero = () => {
           height={1280}
         />
         <div className="absolute inset-0 bg-gradient-hero" />
-        <div className="absolute inset-0 bg-gradient-to-t from-forest/80 via-forest/25 to-transparent" />
-        <div className="absolute inset-0 bg-gradient-to-r from-forest/70 via-forest/15 to-transparent" />
+        <div className="absolute inset-0 bg-gradient-radial-bl" />
       </div>
 
       <div className="relative z-10 container mx-auto h-full flex flex-col justify-end pb-20 md:pb-28">
