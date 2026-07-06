@@ -6,7 +6,7 @@ export const Hero = () => {
     <section id="top" className="relative h-[100svh] min-h-[640px] w-full overflow-hidden">
       <div className="absolute inset-0">
         <img
-          src={heroImage.url}
+          src={heroImage}
           alt="Vue depuis l'intérieur d'un van aménagé par Signature Van, avec le lac d'Annecy et les montagnes en arrière-plan"
           className="h-full w-full object-cover animate-ken-burns"
           width={1920}
