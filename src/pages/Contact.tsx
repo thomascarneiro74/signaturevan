@@ -38,8 +38,8 @@ const Contact = () => {
           <div className="mt-20 grid sm:grid-cols-3 gap-10 text-sm border-t border-border pt-12">
             <div>
               <p className="text-xs uppercase tracking-[0.25em] text-muted-foreground mb-2">Téléphone</p>
-              <a href="tel:+33760421804" className="text-foreground text-base hover:text-sage transition-colors">
-                +33 7 60 42 18 04
+              <a href="tel:+33685382705" className="text-foreground text-base hover:text-sage transition-colors">
+                +33 6 85 38 27 05
               </a>
               <p className="mt-1 text-xs text-muted-foreground">Lun–ven, 9h–18h</p>
             </div>

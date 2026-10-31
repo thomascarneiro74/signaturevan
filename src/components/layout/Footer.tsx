@@ -20,7 +20,7 @@ export const Footer = () => {
             <p>Atelier Signature Van</p>
             <p>74540 Chapeiry, Haute-Savoie</p>
             <p>signature.van@gmail.com</p>
-            <p>+33 7 60 42 18 04</p>
+            <p>+33 6 85 38 27 05</p>
           </address>
         </div>
 

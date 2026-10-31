@@ -137,7 +137,7 @@ const faq = [
   },
   {
     q: "Comment réserver un van ?",
-    a: "La réservation se fait directement avec nous, par mail à signature.van@gmail.com ou par téléphone au +33 7 60 42 18 04. Nous validons ensemble les dates, le van et les conditions.",
+    a: "La réservation se fait directement avec nous, par mail à signature.van@gmail.com ou par téléphone au +33 6 85 38 27 05. Nous validons ensemble les dates, le van et les conditions.",
   },
   {
     q: "Avez-vous des avantages pour les CE ?",
@@ -283,9 +283,9 @@ const Location = () => {
                         </a>
                       </Button>
                       <Button asChild size="lg" variant="outline" className="flex-1">
-                        <a href="tel:+33760421804">
+                        <a href="tel:+33685382705">
                           <Phone className="mr-2 h-4 w-4" />
-                          07 60 42 18 04
+                          06 85 38 27 05
                         </a>
                       </Button>
                     </div>
@@ -460,9 +460,9 @@ const Location = () => {
               </a>
             </Button>
             <Button asChild size="lg" variant="outline" className="border-cream/40 bg-transparent text-cream hover:bg-cream/10 hover:text-cream">
-              <a href="tel:+33760421804">
+              <a href="tel:+33685382705">
                 <Phone className="mr-2 h-4 w-4" />
-                07 60 42 18 04
+                06 85 38 27 05
               </a>
             </Button>
           </div>
