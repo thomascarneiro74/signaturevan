@@ -50,7 +50,7 @@ export const localBusinessJsonLd = {
   description:
     "Artisan aménageur de vans sur mesure et location de van aménagé à Annecy (Haute-Savoie).",
   url: SITE_URL,
-  telephone: "+33 7 60 42 18 04",
+  telephone: "+33 6 85 38 27 05",
   email: "signature.van@gmail.com",
   logo: `${SITE_URL}/og-image.png`,
   address: {

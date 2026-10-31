@@ -19,7 +19,7 @@ export const MentionsLegales = () => (
               Atelier&nbsp;: 74540 Chapeiry, Haute-Savoie<br />
               SIRET&nbsp;: 000 000 000 00000<br />
               Email&nbsp;: signature.van@gmail.com<br />
-              Téléphone&nbsp;: +33 7 60 42 18 04<br />
+              Téléphone&nbsp;: +33 6 85 38 27 05<br />
               Directeur de la publication&nbsp;: [Prénom Nom]
             </p>
           </div>
