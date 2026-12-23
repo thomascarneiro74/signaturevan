@@ -25,7 +25,7 @@ const offers = [
   },
   {
     title: "Location de van aménagé",
-    desc: "Partez depuis Annecy avec un van prêt à vivre. Idéal pour les week-ends outdoor, les vacances et les micro-aventures alpines.",
+    desc: "Nouvelle flotte en fabrication à l'atelier, disponible à la location à partir d'avril 2027. Écrivez-nous pour être informé en premier.",
     to: "/location-van-annecy",
     img: locationFiatSunset,
     alt: "Fiat blanc aménagé en location au coucher du soleil en extérieur",
@@ -177,7 +177,7 @@ const Index = () => {
               Démarrer un projet
             </Link>
             <Link to="/location-van-annecy" className="border border-cream/40 text-cream px-8 py-4 text-sm tracking-wide hover:bg-cream/10 transition-colors">
-              Réserver un van
+              Découvrir la location
             </Link>
           </div>
         </div>
